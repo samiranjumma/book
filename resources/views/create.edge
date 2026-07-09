@@ -1,0 +1,29 @@
+@layout()
+<h1 class="text-center">Book Form</h1>
+
+    @form({ route:'book.store', method:POST })
+    <div class="form-group">
+        @field.root({name:'name'})
+        @!field.label({text:'Name'})
+        @!input.control({class:'form-control'})
+        @!field.error({class:'text-danger'})
+        @end
+    </div>
+    <div class="form-group">
+        @field.root({name:'author'})
+        @!field.label({text:'Author',class:'form-label'})
+        @!input.control({class:'form-control'})
+        @!field.error({class:'text-danger'})
+        @end
+    </div>
+    <div class="form-group">
+        @field.root({name:'bookid'})
+        @!field.label({text:'BookId'})
+        @!input.control({class:'form-control'})
+        @!field.error({class:'text-danger'})
+        @end
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+    @end
+
+@end

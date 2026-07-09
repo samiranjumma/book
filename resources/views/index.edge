@@ -1,0 +1,34 @@
+@layout()
+<div>
+     <a href="{{ route('book.create') }}" class="btn btn-primary">
+    +Add
+</a>
+
+    <h2 class="text-center">All books</h2>
+<table class="table table-success table-stripped w-27 container">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Author</th>
+            <th>BookId</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @each(item in data)
+        <tr>
+            <td>{{item.name}}</td>
+            <td>{{item.author}}</td>
+            <td>{{item.bookid}}</td>
+            <td>
+                <a href="{{ route('book.edit', {id:item.id}) }}" class="btn btn-primary btn-sm">Edit</a>
+                @form({ route:'book.destroy', routeParams:{id:item.id}, method:DELETE, class: "d-inline"})
+                <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+                @end
+            </td>
+        </tr>
+        @end
+    </tbody>
+</table>
+</div>
+@end
